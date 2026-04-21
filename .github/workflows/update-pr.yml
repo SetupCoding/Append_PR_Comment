@@ -9,8 +9,9 @@ jobs:
       headMatch: ${{ steps.update_pr.outputs.headMatch }}
       bodyUpdated: ${{ steps.update_pr.outputs.bodyUpdated }}
     steps:
+      - uses: actions/checkout@v4
       - id: update_pr
-        uses: devindford/Append_PR_Comment@v1.1.2
+        uses: ./
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"
           body-template: "Updated by PR action 👽"
