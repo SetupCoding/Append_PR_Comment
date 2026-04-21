@@ -5,6 +5,8 @@ on: pull_request
 jobs:
   update_pr:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     outputs:
       headMatch: ${{ steps.update_pr.outputs.headMatch }}
       bodyUpdated: ${{ steps.update_pr.outputs.bodyUpdated }}
